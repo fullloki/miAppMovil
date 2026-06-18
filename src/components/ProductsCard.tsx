@@ -15,6 +15,7 @@ interface Props {
 
 const ProductCard = ({ item }: Props) => {
   return (
+    
     <View style={styles.card}>
 
       <View style={styles.priceTag}>

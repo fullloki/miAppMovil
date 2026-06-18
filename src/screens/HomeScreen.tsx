@@ -70,10 +70,12 @@ const HomeScreen = () => {
         horizontal
         keyExtractor={(item) => item.id}
         renderItem={({ item }) => (
+          
           <ProductCard item={item} />
         )}
         showsHorizontalScrollIndicator={false}
-      />
+      />  
+
 
       <Text style={styles.sectionTitle}>
         💻 Laptops destacadas

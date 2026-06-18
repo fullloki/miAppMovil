@@ -14,7 +14,7 @@ export default function LoginScreen({ navigation }: any) {
     Alert.alert("Error", "Correo inválido");
     return;
   }
-  navigation.navigate('Home', { email });
+  navigation.navigate('Screen1', { email });
   };
   return (
   <View style={styles.container}>

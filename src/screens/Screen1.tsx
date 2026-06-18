@@ -12,8 +12,14 @@ import ActionCard from '../components/ActionCard';
 import ProductCard from '../components/ProductsCard';
 import { Colors } from "../constants/colors"; 
 
-// Datos extraídos exactamente de tu primera pantalla de Figma
-const phonesData = [
+import {
+  phones,
+  laptops,
+} from '../data/products';
+
+
+// Datos extraídos
+/*const phonesData = [
   { id: "1", title: "Galaxy Z Pro", price: "$1199", rating: "95" },
   { id: "2", title: "iPhone 15 Max", price: "$1299", rating: "92" },
   { id: "3", title: "Pixel 8 Ultra", price: "$899", rating: "85" },
@@ -23,7 +29,7 @@ const laptopsData = [
   { id: "4", title: "MacBook Pro", price: "$2499" },
   { id: "5", title: "Dell XPS 15", price: "$1899" },
   { id: "6", title: "ASUS ROG", price: "$2199" },
-];
+];*/
 
 export default function Screen1({ navigation }: any) {
   return (
@@ -59,27 +65,13 @@ export default function Screen1({ navigation }: any) {
       </View>
 
       <FlatList
-        data={phonesData}
+        data={phones}
         horizontal
         showsHorizontalScrollIndicator={false}
         keyExtractor={(item) => item.id}
         contentContainerStyle={styles.horizontalList}
         renderItem={({ item }) => (
-          <TouchableOpacity 
-            style={styles.deviceCard}
-            onPress={() => navigation.navigate("Screen2", { selectedItem: item })}
-          >
-            <View style={styles.imagePlaceholder}>
-              <View style={styles.priceTag}><Text style={styles.priceText}>{item.price}</Text></View>
-            </View>
-            <View style={styles.cardContent}>
-              <Text style={styles.cardTitle}>{item.title}</Text>
-              <View style={styles.ratingRow}>
-                <View style={styles.progressBar} />
-                <Text style={styles.ratingText}>{item.rating}</Text>
-              </View>
-            </View>
-          </TouchableOpacity>
+          <ProductCard item={item} />
         )}
       />
 
@@ -90,7 +82,7 @@ export default function Screen1({ navigation }: any) {
       </View>
 
       <FlatList
-        data={laptopsData}
+        data={laptops}
         horizontal
         showsHorizontalScrollIndicator={false}
         keyExtractor={(item) => item.id}
