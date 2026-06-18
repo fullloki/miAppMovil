@@ -8,6 +8,8 @@ import {
   TouchableOpacity,
   FlatList,
 } from "react-native";
+import ActionCard from '../components/ActionCard';
+import ProductCard from '../components/ProductsCard';
 import { Colors } from "../constants/colors"; 
 
 // Datos extraídos exactamente de tu primera pantalla de Figma
