@@ -12,9 +12,10 @@ interface Props {
   subtitle: string;
   icon: string;
   color: string;
+  toScreen?: string;
 }
 
-const ActionCard = ({title,subtitle,icon,color,}: Props) => {
+const ActionCard = ({title,subtitle,icon,color,toScreen}: Props) => {
   const navigation = useNavigation<any>();
   return (
     <TouchableOpacity
@@ -22,7 +23,7 @@ const ActionCard = ({title,subtitle,icon,color,}: Props) => {
         styles.card,
         { borderColor: color },
       ]}
-      onPress={() => navigation.navigate("Screen2")}
+      onPress={() => navigation.navigate(toScreen)}
     >
       <Text
         style={[

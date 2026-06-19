@@ -50,6 +50,7 @@ const HomeScreen = () => {
           subtitle="dispositivos"
           icon="⌘"
           color="#A855F7"
+          toScreen="#"
         />
 
         <ActionCard
@@ -58,6 +59,7 @@ const HomeScreen = () => {
           subtitle="completo"
           icon="💻"
           color="#6366F1"
+          toScreen="CatalogScreen"
         />
       </View>
 
