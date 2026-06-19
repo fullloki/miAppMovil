@@ -1,4 +1,5 @@
 import React from 'react';
+import { useNavigation } from '@react-navigation/native';
 
 import {
   StyleSheet,
@@ -13,18 +14,15 @@ interface Props {
   color: string;
 }
 
-const ActionCard = ({
-  title,
-  subtitle,
-  icon,
-  color,
-}: Props) => {
+const ActionCard = ({title,subtitle,icon,color,}: Props) => {
+  const navigation = useNavigation<any>();
   return (
     <TouchableOpacity
       style={[
         styles.card,
         { borderColor: color },
       ]}
+      onPress={() => navigation.navigate("Screen2")}
     >
       <Text
         style={[

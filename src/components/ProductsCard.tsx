@@ -1,10 +1,12 @@
 import React from 'react';
+import { useNavigation } from '@react-navigation/native';
 
 import {
   View,
   Text,
   Image,
   StyleSheet,
+  TouchableOpacity,
 } from 'react-native';
 
 import { Product } from '../types/Product';
@@ -14,9 +16,14 @@ interface Props {
 }
 
 const ProductCard = ({ item }: Props) => {
+  const navigation = useNavigation<any>();
+  
   return (
     
-    <View style={styles.card}>
+<TouchableOpacity
+ onPress={() => navigation.navigate("Screen2", { product: item })}
+>
+      <View style={styles.card}>
 
       <View style={styles.priceTag}>
         <Text style={styles.priceText}>
@@ -50,7 +57,8 @@ const ProductCard = ({ item }: Props) => {
 
       </View>
     </View>
-  );
+  </TouchableOpacity>
+  )
 };
 
 export default ProductCard;
@@ -61,6 +69,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFF',
     borderRadius: 18,
     padding: 10,
+    marginBottom: 10,
     marginRight: 12,
     elevation: 3,
   },

@@ -53,12 +53,12 @@ const HomeScreen = () => {
         />
 
         <ActionCard
+          //onPress={() => navigation.navigate("Screen2")}
           title="Ver catálogo"
           subtitle="completo"
           icon="💻"
           color="#6366F1"
         />
-
       </View>
 
       <Text style={styles.sectionTitle}>
